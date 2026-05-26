@@ -9,7 +9,7 @@ Refer to the parent index for conventions. Spec §7.4, §7.6.
 ## Task 9.1: `get_audit_log` aux tool
 
 **Files:**
-- Create: `src/windows_use/tools/aux/audit_log.py`
+- Create: `src/windows_use/tools/auxiliary/audit_log.py`
 - Create: `tests/unit/test_aux_audit_log.py`
 
 - [ ] **Step 1: Write the failing tests**
@@ -24,7 +24,7 @@ from windows_use.safety.hotkey import AbortFlag
 from windows_use.safety.policy import PolicyGuard
 from windows_use.safety.tokens import TokenSigner
 from windows_use.tools._common import DispatchContext
-from windows_use.tools.aux.audit_log import get_audit_log
+from windows_use.tools.auxiliary.audit_log import get_audit_log
 
 
 def _ctx(tmp_path) -> DispatchContext:
@@ -88,7 +88,7 @@ Expected: ImportError.
 
 - [ ] **Step 3: Implement**
 
-`src/windows_use/tools/aux/audit_log.py`:
+`src/windows_use/tools/auxiliary/audit_log.py`:
 ```python
 """Aux tool: get_audit_log (spec §4)."""
 from __future__ import annotations
@@ -135,7 +135,7 @@ Expected: 3 passed.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/windows_use/tools/aux/audit_log.py tests/unit/test_aux_audit_log.py
+git add src/windows_use/tools/auxiliary/audit_log.py tests/unit/test_aux_audit_log.py
 git commit -m "feat(tools): aux get_audit_log"
 ```
 
@@ -144,8 +144,8 @@ git commit -m "feat(tools): aux get_audit_log"
 ## Task 9.2: `get_config` + `health_check` aux tools
 
 **Files:**
-- Create: `src/windows_use/tools/aux/config.py`
-- Create: `src/windows_use/tools/aux/health.py`
+- Create: `src/windows_use/tools/auxiliary/config.py`
+- Create: `src/windows_use/tools/auxiliary/health.py`
 - Create: `tests/unit/test_aux_config_health.py`
 
 - [ ] **Step 1: Write the failing tests**
@@ -162,8 +162,8 @@ from windows_use.safety.hotkey import AbortFlag
 from windows_use.safety.policy import PolicyGuard
 from windows_use.safety.tokens import TokenSigner
 from windows_use.tools._common import DispatchContext
-from windows_use.tools.aux.config import get_config
-from windows_use.tools.aux.health import health_check
+from windows_use.tools.auxiliary.config import get_config
+from windows_use.tools.auxiliary.health import health_check
 
 
 def _ctx(tmp_path) -> DispatchContext:
@@ -208,7 +208,7 @@ Expected: ImportError.
 
 - [ ] **Step 3: Implement `config.py`**
 
-`src/windows_use/tools/aux/config.py`:
+`src/windows_use/tools/auxiliary/config.py`:
 ```python
 """Aux tool: get_config (spec §4). API keys are redacted."""
 from __future__ import annotations
@@ -232,7 +232,7 @@ async def get_config(*, ctx: DispatchContext, cfg: Config) -> dict[str, object]:
 
 - [ ] **Step 4: Implement `health.py`**
 
-`src/windows_use/tools/aux/health.py`:
+`src/windows_use/tools/auxiliary/health.py`:
 ```python
 """Aux tool: health_check (spec §4). Pings each configured model."""
 from __future__ import annotations
@@ -276,9 +276,9 @@ Expected: 2 passed.
 
 After the Tier 2 registration block, add:
 ```python
-    from windows_use.tools.aux.audit_log import get_audit_log
-    from windows_use.tools.aux.config import get_config as get_config_tool
-    from windows_use.tools.aux.health import health_check as health_check_tool
+    from windows_use.tools.auxiliary.audit_log import get_audit_log
+    from windows_use.tools.auxiliary.config import get_config as get_config_tool
+    from windows_use.tools.auxiliary.health import health_check as health_check_tool
 
     async def _get_audit_log_bound(**kw):  # type: ignore[no-untyped-def]
         return await get_audit_log(ctx=dispatch_ctx, **kw)
@@ -317,7 +317,7 @@ After the Tier 2 registration block, add:
 - [ ] **Step 7: Commit**
 
 ```bash
-git add src/windows_use/tools/aux/ src/windows_use/server/app.py tests/unit/test_aux_config_health.py
+git add src/windows_use/tools/auxiliary/ src/windows_use/server/app.py tests/unit/test_aux_config_health.py
 git commit -m "feat(tools): aux get_config + health_check; register all aux tools"
 ```
 

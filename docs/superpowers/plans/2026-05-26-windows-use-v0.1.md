@@ -183,7 +183,7 @@ $dirs = @(
   "src/windows_use/server",
   "src/windows_use/tools/tier1",
   "src/windows_use/tools/tier2",
-  "src/windows_use/tools/aux",
+  "src/windows_use/tools/auxiliary",
   "src/windows_use/locator",
   "src/windows_use/executor",
   "src/windows_use/vision",
